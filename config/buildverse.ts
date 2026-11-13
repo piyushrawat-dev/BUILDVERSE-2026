@@ -199,7 +199,7 @@ export const BUILDVERSE: BuildVerseConfig = {
         { name: "Harsh Shrivastava", course: "B.Tech CSE", year: "2nd Year", lead: true },
         { name: "Amandeep Singh", course: "B.Tech CSE", year: "2nd Year" },
         { name: "Bishu Kumar", course: "B.Tech CSE", year: "2nd Year" },
-        { name: "Shivam Dwivedi", course: "B.Tech CSE", year: "2nd Year" },
+        { name: "Khurshid Alam", course: "B.Tech CSE", year: "2nd Year" },
       ],
     },
     {
