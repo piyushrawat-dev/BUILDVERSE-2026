@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ComponentType } from "react";
-import { ArrowRight, Atom, Blocks, Boxes, Bot, BrainCircuit, Bus, ChartLine, ChevronLeft, ChevronRight, Cloud, Database, GraduationCap, HeartHandshake, HeartPulse, Layers, Leaf, Lightbulb, PanelsTopLeft, Rocket, ScanEye, ShieldCheck, Sparkles, TerminalSquare, Wallet, X } from "lucide-react";
+import { ArrowRight, Atom, Blocks, Boxes, Bot, BrainCircuit, Bus, ChartLine, ChevronLeft, ChevronRight, Cloud, Cpu, Database, GraduationCap, HeartHandshake, HeartPulse, Layers, Leaf, Lightbulb, PanelsTopLeft, Rocket, ScanEye, ShieldCheck, Sparkles, TerminalSquare, Wallet, X } from "lucide-react";
 import { BUILDVERSE as C } from "@/config/buildverse";
 import { SparkleCluster } from "./Decor";
 
@@ -12,14 +12,14 @@ const TRACK_ICONS: Record<string, Icon> = {
   cloud: Cloud, terminal: TerminalSquare, database: Database, wallet: Wallet, heart: HeartPulse, leaf: Leaf,
   graduation: GraduationCap, panels: PanelsTopLeft, bus: Bus, lightbulb: Lightbulb,
 };
-const CAT_ICONS: Record<string, Icon> = { brain: BrainCircuit, rocket: Rocket, layers: Layers, heart: HeartHandshake, lightbulb: Lightbulb };
+const CAT_ICONS: Record<string, Icon> = { brain: BrainCircuit, cpu: Cpu, rocket: Rocket, layers: Layers, sparkles: Sparkles, heart: HeartHandshake, lightbulb: Lightbulb };
 
 // One accent per theme, all inside the brand's violet family (Open Innovation gets the warm highlight).
 const ACCENT: Record<string, string> = {
   ai: "from-violet-600 to-indigo-500",
-  future: "from-fuchsia-500 to-violet-600",
+  hardware: "from-fuchsia-500 to-violet-600",
   software: "from-indigo-600 to-sky-500",
-  impact: "from-violet-500 to-pink-500",
+  applied: "from-violet-500 to-pink-500",
   open: "from-amber-400 to-orange-500",
 };
 
@@ -91,12 +91,12 @@ export function Tracks() {
                 >
                   <span aria-hidden className={`pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-gradient-to-br ${ACCENT[c.id]} opacity-10 blur-2xl transition-opacity duration-300 group-hover:opacity-25`} />
                   <div className="flex items-start justify-between gap-3">
-                    <span className={`flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br ${ACCENT[c.id]} text-white shadow-lg shadow-violet-500/20`}><Icon className="h-7 w-7" aria-hidden /></span>
-                    <span className="font-display text-4xl font-semibold leading-none text-violet-200" aria-hidden>{String(i + 1).padStart(2, "0")}</span>
+                    <span data-track-icon="" className={`flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br ${ACCENT[c.id]} text-white shadow-lg shadow-violet-500/20`}><Icon className="h-7 w-7" aria-hidden /></span>
+                    <span data-track-num="" className="font-display text-4xl font-semibold leading-none text-violet-200" aria-hidden>{String(i + 1).padStart(2, "0")}</span>
                   </div>
                   <h3 className="mt-5 text-xl font-semibold leading-snug text-violet-950 sm:text-2xl">{c.name}</h3>
                   <p className="mt-1 text-sm text-violet-950/70">{c.hint}</p>
-                  <ul className={`mt-4 flex-wrap gap-1.5 ${c.tracks.length > 1 ? "flex" : "hidden"}`} aria-hidden>
+                  <ul data-track-chips="" className={`mt-4 flex-wrap gap-1.5 ${c.tracks.length > 1 ? "flex" : "hidden"}`} aria-hidden>
                     {c.tracks.slice(0, 4).map((t) => (
                       <li key={t.title} className="rounded-full bg-violet-50 px-2.5 py-1 text-xs font-medium text-violet-800">{t.title.split(" & ")[0]}</li>
                     ))}
